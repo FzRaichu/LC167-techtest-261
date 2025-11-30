@@ -34,4 +34,6 @@ src-tauri/dist/
 
 # Environment files
 *.env
-*.env.* 
+*.env.*
+src-tauri/.env
+src-tauri/.env.*
