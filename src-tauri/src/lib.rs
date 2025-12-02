@@ -2,6 +2,9 @@
 pub mod graphql;
 pub mod services;
 pub mod state;
+mod supabase;
+mod commands;
+// mod db;  // Commented out - using Supabase REST API instead
 
 
 use services::users_services;
@@ -11,6 +14,7 @@ use tauri::{generate_context, generate_handler, Builder};
 async fn get_all_user() -> Result<Vec<graphql::types::User>, String> {
     users_services::fetch_all_users().await
 }
+
 
 
 use services::login_service;
@@ -53,16 +57,42 @@ fn logout(
 }
 
 
+use commands::exam_schedule::*;
+use commands::graphql::*;
+use commands::student_transaction::*;
+use commands::users::*;
+use commands::assistant_schedule::*;
+
+use std::sync::Mutex;
+use supabase::client::SupabaseClient;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     Builder::default()
         .plugin(tauri_plugin_opener::init())
         .manage(UserState::default())
+        .manage(Mutex::new(SupabaseClient::new()))
         .invoke_handler(generate_handler![
             get_all_user,
             login,
             get_current_user,
-            logout
+            logout,
+            create_exam_schedule,
+            get_all_exam_schedules,
+            update_exam_schedule,
+            delete_exam_schedule,
+            gql_get_all_subject,
+            gql_get_class_by_subject,
+            gql_get_all_room,
+            create_student_transaction,
+            confirm_student_transaction,
+            seed_users_from_graphql,
+            get_user_profile,
+            update_user_password,
+            verify_user_password_local,
+            get_confirmed_transactions,
+            allocate_assistants_to_transactions,
+            confirm_assistant_allocations
         ])
         .run(generate_context!())
         .expect("error while running tauri application");

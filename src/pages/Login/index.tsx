@@ -9,6 +9,15 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
+//  const seedUsers = async () => {
+//   try {
+//     const result = await invoke('seed_users_from_graphql');
+//     console.log('Seeding result:', result);
+//   } catch (error) {
+//     console.error('Seeding failed:', error);
+//   }
+// };
+
   const handleLogin = async () => {
     setError("");
     if(!username.trim() || !password.trim()){
@@ -29,14 +38,6 @@ export default function LoginPage() {
       console.error(err);
       setError(err.toString());
     }
-
-    //  try {
-    //   const users = await invoke("get_all_user");
-    //   console.log("ALL USERS:", users);
-    // } catch (err) {
-    //   console.error("Error calling get_all_user:", err);
-    //   setError("Failed to fetch user data.");
-    // }
   };
 
   return (
@@ -67,6 +68,7 @@ export default function LoginPage() {
         {error && <div className="login-error">{error}</div>}
 
         <button className="login-button" onClick={handleLogin}>Login</button>
+        {/* <button className="login-button" onClick={seedUsers}>Seed Users from GraphQL</button> */}
       </div>
     </div>
   );
