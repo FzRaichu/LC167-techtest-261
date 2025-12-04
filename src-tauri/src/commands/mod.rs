@@ -1,5 +1,9 @@
-pub mod exam_schedule;
 pub mod graphql;
-pub mod student_transaction;
+pub mod student_scheduler;
+pub mod student_home;
 pub mod users;
-pub mod assistant_schedule;
+pub mod assistant_scheduler;
+pub mod proctoring_schedule;
+pub mod transaction_detail;
+pub mod assistant_transaction;
+pub mod view_transactions;

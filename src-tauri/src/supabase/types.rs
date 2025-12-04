@@ -1,45 +1,5 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Serialize, Deserialize, Debug, Clone)]
-pub struct ExamScheduleInsert {
-    pub subject_code: String,
-    pub subject_name: String,
-    pub class_code: String,
-    pub exam_date: String,
-    pub start_time: String,
-    pub end_time: String,
-    pub room_number: String,
-    pub campus: Option<String>,
-    pub created_by_initial: String,
-}
-
-#[derive(Serialize, Deserialize)]
-pub struct ExamScheduleUpdate {
-    pub subject_code: String,
-    pub subject_name: String,
-    pub class_code: String,
-    pub exam_date: String,
-    pub start_time: String,
-    pub end_time: String,
-    pub room_number: String,
-    pub campus: Option<String>,
-}
-
-#[derive(Debug, Deserialize, Serialize, Clone)]
-pub struct ExamSchedule {
-    pub id: Option<i64>,
-    pub subject_code: String,
-    pub subject_name: String,
-    pub class_code: String,
-    pub exam_date: String,
-    pub start_time: String,
-    pub end_time: String,
-    pub room_number: String,
-    pub campus: Option<String>,
-    pub created_by_initial: String,
-    pub created_at: Option<String>,
-}
-
 // ========== Transaction System Types ==========
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -56,6 +16,7 @@ pub struct Transaction {
     pub status: String,
     pub created_by_initial: String,
     pub created_at: Option<String>,
+    pub case_file_url: Option<String>,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -72,7 +33,6 @@ pub struct TransactionInsert {
     pub created_by_initial: String,
 }
 
-// Transaction info for assistant scheduler
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct TransactionInfo {
     pub id: i64,
@@ -101,6 +61,7 @@ pub struct StudentTransaction {
 pub struct StudentTransactionInsert {
     pub transaction_id: i64,
     pub nim: String,
+    pub name: String,
     pub seat_number: String,
     pub status: String,
 }
@@ -130,7 +91,6 @@ pub struct ProctorAssignmentInsert {
     pub status: String,
 }
 
-// Assistant info for scheduler
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct AssistantInfo {
     pub nim: String,
@@ -141,7 +101,6 @@ pub struct AssistantInfo {
 
 // ========== Allocation Result Types ==========
 
-// Student allocation results (for ExamScheduler)
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct StudentAllocationResult {
     pub successful: Vec<StudentAllocation>,
@@ -162,7 +121,6 @@ pub struct StudentFailedAllocation {
     pub reason: String,
 }
 
-// Assistant allocation results (for AssistantScheduler)
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct AssistantAllocationResult {
     pub transaction_id: i64,

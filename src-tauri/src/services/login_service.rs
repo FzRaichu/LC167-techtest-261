@@ -14,7 +14,7 @@ pub async fn login(username: String, password: String) -> Result<types::User, St
         }
     }
 
-    // Try login with Initial (case-insensitive)
+    // Try login with Initial
     let username_upper = username.to_uppercase();
     if let Ok(Some(user)) = client.get_user_by_initial(&username_upper).await {
         let stored_password = client.get_password_by_initial(&username_upper).await?;

@@ -54,7 +54,7 @@ pub async fn create_student_transaction(
         .map_err(|_| "Invalid date format")?;
     let today = chrono::Local::now().naive_local().date();
     
-    if exam_date <= today {
+    if exam_date < today {
         return Err("Exam date must be in the future".to_string());
     }
 
@@ -177,6 +177,7 @@ pub async fn confirm_student_transaction(
         let student_tx = StudentTransactionInsert {
             transaction_id,
             nim: allocation.nim.clone(),
+            name: allocation.name.clone(),
             seat_number: allocation.seat_number.clone(),
             status: "assigned".to_string(),
         };
