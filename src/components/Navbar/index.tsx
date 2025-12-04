@@ -16,9 +16,9 @@ export default function Navbar() {
     }, []);
 
     const studentMenu = [
-        { to: "/student/home", label: "Home" },
-        { to: "/student/schedule", label: "Exam Schedule" },
-        { to: "/student/history", label: "History" },
+        { to: "/student/home", label: "Dashboard" },
+        // { to: "/student/schedule", label: "Exam Schedule" },
+        // { to: "/student/history", label: "History" },
     ];
 
     const assistantMenu = [
@@ -31,12 +31,13 @@ export default function Navbar() {
         { to: "/coordinator/home", label: "Dashboard" },
         { to: "/coordinator/studentscheduler", label: "Student Scheduler" },
         { to: "/coordinator/assistantscheduler", label: "Assistant Scheduler" },
-        { to: "/coordinator/statistics", label: "Statistics" },
+        { to: "/coordinator/view-transaction", label: "View Transactions" },
+        // { to: "/coordinator/statistics", label: "Statistics" },
     ];
 
     const subdevMenu = [
-        { to: "/subdev/home", label: "Dashboard" },
-        { to: "/subdev/subjects", label: "Subjects" },
+        { to: "/subjectdevelopment/home", label: "Dashboard" },
+        { to: "/subjectdevelopment/view-transaction", label: "View Transactions" },
     ];
 
     const getMenuByRole = () => {

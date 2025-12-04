@@ -35,8 +35,12 @@ CREATE TABLE IF NOT EXISTS transactions (
     room_number VARCHAR(50) NOT NULL,
     campus VARCHAR(100) NOT NULL,
     status VARCHAR(50) DEFAULT 'scheduled',
-    created_by_initial VARCHAR(50),
-    created_at TIMESTAMP DEFAULT NOW()
+    created_by_initial VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW(),
+    case_file_url TEXT,
+    notes TEXT,
+    is_verified BOOLEAN DEFAULT FALSE,
+    assigned_class TEXT
 );
 
 CREATE TABLE IF NOT EXISTS student_transactions (
@@ -45,7 +49,12 @@ CREATE TABLE IF NOT EXISTS student_transactions (
     nim VARCHAR(50) NOT NULL,
     seat_number VARCHAR(10) NOT NULL,
     status VARCHAR(50) DEFAULT 'assigned',
-    assigned_at TIMESTAMP DEFAULT NOW()
+    assigned_at TIMESTAMP DEFAULT NOW(),
+    answer_file_path TEXT,
+    finalized_at TIMESTAMP,
+    name TEXT,
+    is_finalized BOOLEAN DEFAULT FALSE,
+    time_extension INTEGER DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS proctor_assignments (
@@ -129,3 +138,14 @@ ALTER TABLE proctor_assignments
   DROP CONSTRAINT IF EXISTS unique_transaction_assistant,
   ADD CONSTRAINT unique_transaction_assistant
   UNIQUE (transaction_id, assistant_nim);
+
+CREATE TABLE IF NOT EXISTS reports (
+    id BIGSERIAL PRIMARY KEY,
+    transaction_id BIGINT NOT NULL REFERENCES transactions(id) ON DELETE CASCADE,
+    student_nim VARCHAR(50) NOT NULL,
+    student_name VARCHAR(255) NOT NULL,
+    offense_type VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    evidence_paths TEXT,
+    created_at TIMESTAMP DEFAULT NOW()
+);

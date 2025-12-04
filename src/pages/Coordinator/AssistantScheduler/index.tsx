@@ -71,7 +71,7 @@ export default function AssistantSchedulerPage() {
       const txs = (await invoke("get_confirmed_transactions")) as TransactionInfo[];
       setTransactions(txs);
 
-      const users = (await invoke("get_all_user")) as any[];
+      const users = (await invoke("get_users_from_db")) as any[];
       const assistantList: AssistantInfo[] = users
         .filter((u) => u.role === "Assistant")
         .map((u) => ({

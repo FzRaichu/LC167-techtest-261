@@ -10,6 +10,7 @@ export default function NewModal({ onClose, onSuccess }: NewModalProps) {
   const [subjects, setSubjects] = useState<any[]>([]);
   const [classes, setClasses] = useState<string[]>([]);
   const [rooms, setRooms] = useState<any[]>([]);
+  const [user, setUser] = useState<any>(null);
 
   const [form, setForm] = useState({
     subject_code: "",
@@ -20,11 +21,14 @@ export default function NewModal({ onClose, onSuccess }: NewModalProps) {
     end_time: "",
     room_number: "",
     campus: "",
-    created_by_initial: "GL22-2",
+    created_by_initial: "",
   });
 
   useEffect(() => {
     async function load() {
+      const currentUser = await invoke("get_current_user");
+      setUser(currentUser);
+
       const subs = await invoke("gql_get_all_subject");
       setSubjects(subs as any[]);
 
@@ -74,7 +78,9 @@ export default function NewModal({ onClose, onSuccess }: NewModalProps) {
     setForm({ ...form, [e.target.name]: e.target.value });
 
   const submit = async () => {
-    await invoke("create_exam_schedule", { schedule: form });
+    await invoke("create_exam_schedule", { 
+      schedule: { ...form, created_by_initial: user?.initial || "" } 
+    });
     onSuccess();
   };
 

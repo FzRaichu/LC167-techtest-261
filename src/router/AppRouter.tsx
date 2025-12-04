@@ -3,10 +3,15 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LoginPage from "../pages/Login";
 import StudentHome from "../pages/Student/Home";
 import AssistantHome from "../pages/Assistant/Home";
+import AssistantTransactionDetail from "../pages/Assistant/TransactionDetail";
 import CoordinatorHome from "../pages/Coordinator/Home";
 import StudentSchedule from "../pages/Coordinator/StudentScheduler";
 import AssistantScheduler from "../pages/Coordinator/AssistantScheduler";
+import CoordinatorTransactionDetail from "../pages/Coordinator/TransactionDetail";
+import CoordinatorViewTransaction from "../pages/Coordinator/ViewTransaction";
 import SubdevHome from "../pages/SubjectDevelopment/Home";
+import SubdevTransactionDetail from "../pages/SubjectDevelopment/TransactionDetail";
+import SubdevViewTransaction from "../pages/SubjectDevelopment/ViewTransaction";
 import ProtectedRoute from "./ProtectedRoute";
 import RoleGuard from "./RoleGuard";
 
@@ -33,6 +38,17 @@ export default function AppRouter() {
             <ProtectedRoute>
               <RoleGuard allowedRoles={["Assistant"]}>
                 <AssistantHome />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/assistant/transaction-detail/:id"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Assistant"]}>
+                <AssistantTransactionDetail />
               </RoleGuard>
             </ProtectedRoute>
           }
@@ -72,11 +88,55 @@ export default function AppRouter() {
         />
 
         <Route
+          path="/coordinator/transaction-detail/:id"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Exam Coordinator"]}>
+                <CoordinatorTransactionDetail />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/coordinator/view-transaction"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Exam Coordinator"]}>
+                <CoordinatorViewTransaction />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
           path="/subjectdevelopment/home"
           element={
             <ProtectedRoute>
               <RoleGuard allowedRoles={["Subject Development"]}>
                 <SubdevHome />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/subjectdevelopment/transaction-detail/:id"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Subject Development"]}>
+                <SubdevTransactionDetail />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/subjectdevelopment/view-transaction"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Subject Development"]}>
+                <SubdevViewTransaction />
               </RoleGuard>
             </ProtectedRoute>
           }

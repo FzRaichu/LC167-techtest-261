@@ -22,6 +22,7 @@ export default function StudentScheduler() {
   const [rooms, setRooms] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [allocationResult, setAllocationResult] = useState<AllocationResult | null>(null);
+  const [user, setUser] = useState<any>(null);
 
   const [form, setForm] = useState({
     subject_code: "",
@@ -32,11 +33,14 @@ export default function StudentScheduler() {
     end_time: "",
     room_number: "",
     campus: "",
-    created_by_initial: "GL22-2",
+    created_by_initial: "",
   });
 
   useEffect(() => {
     async function load() {
+      const currentUser = await invoke("get_current_user");
+      setUser(currentUser);
+
       const subs = await invoke("gql_get_all_subject");
       setSubjects(subs as any[]);
 
@@ -119,7 +123,7 @@ export default function StudentScheduler() {
     setLoading(true);
     try {
       const result = await invoke<AllocationResult>("create_student_transaction", {
-        request: form,
+        request: { ...form, created_by_initial: user?.initial || "" },
       });
       setAllocationResult(result);
     } catch (err) {
@@ -135,7 +139,7 @@ export default function StudentScheduler() {
     setLoading(true);
     try {
       await invoke("confirm_student_transaction", {
-        request: form,
+        request: { ...form, created_by_initial: user?.initial || "" },
         allocations: allocationResult.successful,
       });
       alert("Exam transaction created successfully!");
@@ -148,7 +152,7 @@ export default function StudentScheduler() {
         end_time: "",
         room_number: "",
         campus: "",
-        created_by_initial: "GL22-2",
+        created_by_initial: "",
       });
       setAllocationResult(null);
     } catch (err) {
@@ -177,7 +181,6 @@ export default function StudentScheduler() {
 
         <div className="exam-table-wrapper" style={{ padding: "24px" }}>
           <div className="modal-form">
-            {/* Subject Dropdown */}
             <div className="form-group">
               <label>Subject *</label>
               <select
@@ -194,7 +197,6 @@ export default function StudentScheduler() {
               </select>
             </div>
 
-            {/* Class Multi-Select */}
             <div className="form-group">
               <label>Classes * (Select multiple)</label>
               <div style={{ border: "1px solid #ced4da", borderRadius: "6px", padding: "10px", minHeight: "100px" }}>
@@ -225,7 +227,6 @@ export default function StudentScheduler() {
               )}
             </div>
 
-            {/* Exam Date */}
             <div className="form-group">
               <label>Exam Date *</label>
               <input
@@ -236,7 +237,6 @@ export default function StudentScheduler() {
               />
             </div>
 
-            {/* Time Range */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
               <div className="form-group">
                 <label>Start Time *</label>
@@ -259,7 +259,6 @@ export default function StudentScheduler() {
               </div>
             </div>
 
-            {/* Room Dropdown */}
             <div className="form-group">
               <label>Room *</label>
               <select
@@ -276,7 +275,6 @@ export default function StudentScheduler() {
               </select>
             </div>
 
-            {/* Campus (auto-filled) */}
             <div className="form-group">
               <label>Campus</label>
               <input
@@ -296,7 +294,6 @@ export default function StudentScheduler() {
           </div>
         </div>
 
-        {/* Preview Modal */}
         {allocationResult && (
           <div className="modal-overlay">
             <div className="modal-container" style={{ maxWidth: "800px" }}>
