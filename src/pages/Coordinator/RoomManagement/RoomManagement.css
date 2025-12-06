@@ -1,0 +1,386 @@
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.content-container {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 2rem;
+  width: 100%;
+}
+
+.header-section {
+  margin-bottom: 2rem;
+}
+
+.page-title {
+  font-size: 2rem;
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+}
+
+.page-description {
+  color: #666;
+  font-size: 1rem;
+}
+
+.filters-section {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.filter-group input[type="date"] {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.filter-group input[type="date"]:focus {
+  outline: none;
+  border-color: #276ef1;
+  box-shadow: 0 0 0 3px rgba(39, 110, 241, 0.1);
+}
+
+.room-selector {
+  width: 100%;
+}
+
+.room-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  background-color: #fafafa;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #333;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.checkbox-label:hover {
+  background-color: #e8f0fe;
+}
+
+.checkbox-label input[type="checkbox"] {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+.legend-section {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.legend-section h3 {
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.legend-items {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.legend-color {
+  width: 40px;
+  height: 30px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+}
+
+.legend-color.available {
+  background-color: #ffffff;
+}
+
+.legend-color.occupied {
+  background-color: #ff4444;
+}
+
+.legend-item span {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.error-message {
+  background-color: #fee;
+  color: #c33;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 1px solid #fcc;
+}
+
+.table-container {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.no-data {
+  text-align: center;
+  padding: 3rem;
+  color: #6c757d;
+  font-style: italic;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.schedule-table-wrapper {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1400px;
+}
+
+.schedule-table thead tr {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.schedule-table th {
+  padding: 1rem 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.time-range {
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-left: 2px;
+}
+
+.room-header {
+  position: sticky;
+  left: 0;
+  background-color: #f8f9fa;
+  z-index: 10;
+  min-width: 150px;
+  border-right: 2px solid #dee2e6;
+}
+
+.time-header {
+  min-width: 60px;
+}
+
+.schedule-table tbody tr {
+  border-bottom: 1px solid #e9ecef;
+}
+
+.schedule-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.room-cell {
+  position: sticky;
+  left: 0;
+  background-color: #fff;
+  z-index: 5;
+  padding: 1rem;
+  border-right: 2px solid #dee2e6;
+  font-weight: 500;
+}
+
+.schedule-table tbody tr:hover .room-cell {
+  background-color: #f8f9fa;
+}
+
+.room-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.room-number {
+  font-size: 1rem;
+  color: #212529;
+  font-weight: 600;
+}
+
+.room-capacity {
+  font-size: 0.8rem;
+  color: #6c757d;
+  font-weight: 400;
+}
+
+.time-cell {
+  padding: 0;
+  height: 60px;
+  border: 1px solid #dee2e6;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.time-cell.available {
+  background-color: #ffffff;
+}
+
+.time-cell.occupied {
+  background-color: #ff4444;
+}
+
+.time-cell.available:hover {
+  background-color: #e8f0fe;
+}
+
+.time-cell.occupied:hover {
+  background-color: #ff6666;
+  transform: scale(1.05);
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(255, 68, 68, 0.3);
+}
+
+/* Tooltip */
+.tooltip {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  background-color: #2c3e50;
+  color: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  pointer-events: none;
+  min-width: 300px;
+  max-width: 400px;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -95%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+}
+
+.tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #2c3e50;
+}
+
+.tooltip-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tooltip-row {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.tooltip-row strong {
+  min-width: 80px;
+  color: #ecf0f1;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .filters-section {
+    flex-direction: column;
+  }
+
+  .room-selector {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-container {
+    padding: 1rem;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .schedule-table {
+    font-size: 0.85rem;
+  }
+
+  .room-cell {
+    min-width: 120px;
+  }
+
+  .time-header {
+    min-width: 50px;
+  }
+
+  .tooltip {
+    min-width: 250px;
+  }
+}

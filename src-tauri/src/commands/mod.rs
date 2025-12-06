@@ -7,3 +7,5 @@ pub mod proctoring_schedule;
 pub mod transaction_detail;
 pub mod assistant_transaction;
 pub mod view_transactions;
+pub mod view_schedule;
+pub mod room_management;

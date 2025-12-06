@@ -23,8 +23,8 @@ export default function Navbar() {
 
     const assistantMenu = [
         { to: "/assistant/home", label: "Dashboard" },
-        { to: "/assistant/proctor", label: "Proctor Tasks" },
-        { to: "/assistant/reports", label: "Reports" },
+        // { to: "/assistant/proctor", label: "Proctor Tasks" },
+        // { to: "/assistant/reports", label: "Reports" },
     ];
 
     const coordinatorMenu = [
@@ -32,12 +32,17 @@ export default function Navbar() {
         { to: "/coordinator/studentscheduler", label: "Student Scheduler" },
         { to: "/coordinator/assistantscheduler", label: "Assistant Scheduler" },
         { to: "/coordinator/view-transaction", label: "View Transactions" },
+        { to: "/coordinator/view-schedule", label: "View Schedule" },
+        { to: "/coordinator/subject-management", label: "Subject Management" },
+        { to: "/coordinator/user-management", label: "User Management" },
+        { to: "/coordinator/room-management", label: "Room Management" },
         // { to: "/coordinator/statistics", label: "Statistics" },
     ];
 
     const subdevMenu = [
         { to: "/subjectdevelopment/home", label: "Dashboard" },
         { to: "/subjectdevelopment/view-transaction", label: "View Transactions" },
+        { to: "/subjectdevelopment/subject-management", label: "Subject Management" },
     ];
 
     const getMenuByRole = () => {

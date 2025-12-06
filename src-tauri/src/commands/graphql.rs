@@ -21,3 +21,17 @@ pub async fn gql_get_all_room() -> Result<serde_json::Value, String> {
     let res = client.get_all_rooms().await?;
     Ok(serde_json::json!(res))
 }
+
+#[command]
+pub async fn gql_get_subject_by_code(subject_code: String) -> Result<serde_json::Value, String> {
+    let client = GraphQLClient::new();
+    let res = client.get_subject_by_code(&subject_code).await?;
+    Ok(serde_json::json!(res))
+}
+
+#[command]
+pub async fn gql_get_subject_by_name(subject_name: String) -> Result<serde_json::Value, String> {
+    let client = GraphQLClient::new();
+    let res = client.get_subject_by_name(&subject_name).await?;
+    Ok(serde_json::json!(res))
+}

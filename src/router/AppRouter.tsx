@@ -9,9 +9,14 @@ import StudentSchedule from "../pages/Coordinator/StudentScheduler";
 import AssistantScheduler from "../pages/Coordinator/AssistantScheduler";
 import CoordinatorTransactionDetail from "../pages/Coordinator/TransactionDetail";
 import CoordinatorViewTransaction from "../pages/Coordinator/ViewTransaction";
+import CoordinatorViewSchedule from "../pages/Coordinator/ViewSchedule";
+import CoordinatorSubjectManagement from "../pages/Coordinator/SubjectManagement";
+import CoordinatorUserManagement from "../pages/Coordinator/UserManagement";
+import CoordinatorRoomManagement from "../pages/Coordinator/RoomManagement";
 import SubdevHome from "../pages/SubjectDevelopment/Home";
 import SubdevTransactionDetail from "../pages/SubjectDevelopment/TransactionDetail";
 import SubdevViewTransaction from "../pages/SubjectDevelopment/ViewTransaction";
+import SubdevSubjectManagement from "../pages/SubjectDevelopment/SubjectManagement";
 import ProtectedRoute from "./ProtectedRoute";
 import RoleGuard from "./RoleGuard";
 
@@ -110,6 +115,50 @@ export default function AppRouter() {
         />
 
         <Route
+          path="/coordinator/view-schedule"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Exam Coordinator"]}>
+                <CoordinatorViewSchedule />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/coordinator/subject-management"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Exam Coordinator", "Subject Development"]}>
+                <CoordinatorSubjectManagement />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/coordinator/user-management"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Exam Coordinator"]}>
+                <CoordinatorUserManagement />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/coordinator/room-management"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Exam Coordinator"]}>
+                <CoordinatorRoomManagement />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
           path="/subjectdevelopment/home"
           element={
             <ProtectedRoute>
@@ -137,6 +186,17 @@ export default function AppRouter() {
             <ProtectedRoute>
               <RoleGuard allowedRoles={["Subject Development"]}>
                 <SubdevViewTransaction />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/subjectdevelopment/subject-management"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Exam Coordinator", "Subject Development"]}>
+                <SubdevSubjectManagement />
               </RoleGuard>
             </ProtectedRoute>
           }

@@ -3,6 +3,7 @@ use serde_json::json;
 use super::types::*;
 use super::queries::*;
 
+// const GRAPHQL_URL: &str = "https://srexam.testing.slc.net/query";
 const GRAPHQL_URL: &str = "https://academic-slc.apps.binus.ac.id/Technical-Test-241/query";
 
 #[allow(dead_code)]

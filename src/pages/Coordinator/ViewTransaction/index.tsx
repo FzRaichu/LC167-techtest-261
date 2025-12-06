@@ -127,8 +127,8 @@ export default function CoordinatorViewTransaction() {
         return "status-badge status-ongoing";
       case "finished":
         return "status-badge status-finished";
-      case "unfinished":
-        return "status-badge status-unfinished";
+      case "scheduled":
+        return "status-badge status-scheduled";
       default:
         return "status-badge";
     }
@@ -224,7 +224,7 @@ export default function CoordinatorViewTransaction() {
                 <option value="">All</option>
                 <option value="ongoing">Ongoing</option>
                 <option value="finished">Finished</option>
-                <option value="unfinished">Unfinished</option>
+                <option value="scheduled">Scheduled</option>
               </select>
             </div>
 

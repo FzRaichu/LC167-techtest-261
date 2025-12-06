@@ -3,7 +3,13 @@ use crate::supabase::client::SupabaseClient;
 use crate::supabase::types::UserInsert;
 use tauri::State;
 use std::sync::Mutex;
-use bcrypt::{hash, verify, DEFAULT_COST};
+use argon2::{
+    password_hash::{
+        rand_core::OsRng,
+        PasswordHash, PasswordHasher, PasswordVerifier, SaltString
+    },
+    Argon2
+};
 
 #[derive(serde::Serialize, serde::Deserialize)]
 pub struct SeedResponse {
@@ -13,13 +19,22 @@ pub struct SeedResponse {
 }
 
 fn hash_password(password: &str) -> Result<String, String> {
-    hash(password, DEFAULT_COST)
+    let salt = SaltString::generate(&mut OsRng);
+    let argon2 = Argon2::default();
+    
+    argon2
+        .hash_password(password.as_bytes(), &salt)
+        .map(|hash| hash.to_string())
         .map_err(|e| format!("Failed to hash password: {}", e))
 }
 
 pub fn verify_password(password: &str, hash: &str) -> Result<bool, String> {
-    verify(password, hash)
-        .map_err(|e| format!("Failed to verify password: {}", e))
+    let parsed_hash = PasswordHash::new(hash)
+        .map_err(|e| format!("Failed to parse hash: {}", e))?;
+    
+    let argon2 = Argon2::default();
+    
+    Ok(argon2.verify_password(password.as_bytes(), &parsed_hash).is_ok())
 }
 #[tauri::command]
 pub async fn seed_users_from_graphql(
@@ -160,4 +175,42 @@ pub async fn get_role_by_nim(
     let user = users.into_iter().next().ok_or_else(|| "User not found".to_string())?;
 
     Ok(user.role)
+}
+
+#[tauri::command]
+pub async fn update_user_role(
+    supabase_client: State<'_, Mutex<SupabaseClient>>,
+    nim: String,
+    new_role: String,
+) -> Result<(), String> {
+    let valid_roles = vec![
+        "Exam Coordinator",
+        "Subject Development",
+        "Assistant",
+        "Student",
+    ];
+
+    if new_role.trim().is_empty() {
+        return Err("Role cannot be empty".to_string());
+    }
+
+    if !valid_roles.contains(&new_role.as_str()) {
+        return Err(format!("Invalid role. Must be one of: {}", valid_roles.join(", ")));
+    }
+
+    #[derive(serde::Serialize)]
+    struct RoleUpdate {
+        role: String,
+        updated_at: String,
+    }
+
+    let update_data = RoleUpdate {
+        role: new_role,
+        updated_at: chrono::Utc::now().to_rfc3339(),
+    };
+
+    let supabase = supabase_client.lock().unwrap().clone();
+    supabase
+        .update("users", &format!("nim=eq.{}", nim), &update_data)
+        .await
 }

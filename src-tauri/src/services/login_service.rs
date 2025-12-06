@@ -1,26 +1,48 @@
-use crate::graphql::{client::GraphQLClient, types};
+use crate::graphql::types;
+use crate::supabase::client::SupabaseClient;
+use crate::commands::users::verify_password;
 
 pub async fn login(username: String, password: String) -> Result<types::User, String> {
-    let client = GraphQLClient::new();
+    let supabase_client = SupabaseClient::new();
 
-    // Try login with NIM
-    if let Ok(Some(user)) = client.get_user_by_nim(&username).await {
-        let stored_password = client.get_password_by_nim(&username).await?;
-        
-        if stored_password == password {
-            return Ok(user);
+    let users: Vec<crate::supabase::types::User> = supabase_client
+        .get("users", Some(&format!("nim=eq.{}", username)))
+        .await
+        .ok()
+        .unwrap_or_default();
+    
+    if let Some(user) = users.first() {
+        if verify_password(&password, &user.hashed_password)? {
+            return Ok(types::User {
+                bn_number: user.bn_number.clone(),
+                name: user.name.clone(),
+                major: user.major.clone(),
+                initial: user.initial.clone(),
+                nim: user.nim.clone(),
+                role: user.role.clone(),
+            });
         } else {
             return Err("Incorrect password".into());
         }
     }
 
-    // Try login with Initial
     let username_upper = username.to_uppercase();
-    if let Ok(Some(user)) = client.get_user_by_initial(&username_upper).await {
-        let stored_password = client.get_password_by_initial(&username_upper).await?;
-        
-        if stored_password == password {
-            return Ok(user);
+    let initial_users: Vec<crate::supabase::types::User> = supabase_client
+        .get("users", Some(&format!("initial=eq.{}", username_upper)))
+        .await
+        .ok()
+        .unwrap_or_default();
+    
+    if let Some(user) = initial_users.first() {
+        if verify_password(&password, &user.hashed_password)? {
+            return Ok(types::User {
+                bn_number: user.bn_number.clone(),
+                name: user.name.clone(),
+                major: user.major.clone(),
+                initial: user.initial.clone(),
+                nim: user.nim.clone(),
+                role: user.role.clone(),
+            });
         } else {
             return Err("Incorrect password".into());
         }

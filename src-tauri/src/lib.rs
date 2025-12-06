@@ -15,8 +15,8 @@ async fn get_all_user() -> Result<Vec<graphql::types::User>, String> {
 }
 
 
-
 use services::login_service;
+use services::refresh_service;
 use graphql::types::User;
 use state::user_state::{UserState, SessionUser};
 
@@ -24,23 +24,9 @@ use state::user_state::{UserState, SessionUser};
 async fn login(
     username: String, 
     password: String,
-    app_state: tauri::State<'_, UserState>,
-    supabase_client: tauri::State<'_, Mutex<SupabaseClient>>
+    app_state: tauri::State<'_, UserState>
 ) -> Result<User, String> {
     let user = login_service::login(username, password).await?;
-    
-    let supabase = supabase_client.lock().unwrap().clone();
-    let db_role = match supabase
-        .get::<supabase::types::User>("users", Some(&format!("nim=eq.{}", user.nim)))
-        .await
-    {
-        Ok(users) => {
-            users.first()
-                .map(|u| u.role.clone())
-                .unwrap_or_else(|| user.role.clone())
-        }
-        Err(_) => user.role.clone(),
-    };
     
     let session_user = SessionUser {
         bn_number: user.bn_number.clone(),
@@ -48,7 +34,7 @@ async fn login(
         major: user.major.clone(),
         initial: user.initial.clone(),
         nim: user.nim.clone(),
-        role: db_role,
+        role: user.role.clone(),
     };
     app_state.set_user(session_user);
     
@@ -69,6 +55,16 @@ fn logout(
     app_state.clear_user();
 }
 
+#[tauri::command]
+async fn refresh_transaction_statuses() -> Result<(), String> {
+    refresh_service::refresh_transaction_statuses().await
+}
+
+#[tauri::command]
+async fn refresh_single_transaction(transaction_id: i64) -> Result<String, String> {
+    refresh_service::refresh_single_transaction_status(transaction_id).await
+}
+
 
 use commands::graphql::*;
 use commands::student_scheduler::*;
@@ -79,6 +75,8 @@ use commands::proctoring_schedule::*;
 use commands::transaction_detail::*;
 use commands::assistant_transaction::*;
 use commands::view_transactions::*;
+use commands::view_schedule::*;
+use commands::room_management::*;
 
 use std::sync::Mutex;
 use supabase::client::SupabaseClient;
@@ -94,9 +92,13 @@ pub fn run() {
             login,
             get_current_user,
             logout,
+            refresh_transaction_statuses,
+            refresh_single_transaction,
             gql_get_all_subject,
             gql_get_class_by_subject,
             gql_get_all_room,
+            gql_get_subject_by_code,
+            gql_get_subject_by_name,
             create_student_transaction,
             confirm_student_transaction,
             get_student_transactions,
@@ -114,6 +116,7 @@ pub fn run() {
             get_proctoring_schedules,
             get_users_from_db,
             get_role_by_nim,
+            update_user_role,
             get_transaction_detail,
             upload_case_file,
             download_case_file,
@@ -128,7 +131,11 @@ pub fn run() {
             download_student_answer_by_assistant,
             add_transaction_note,
             verify_transaction,
-            get_all_transactions
+            get_all_transactions,
+            get_assistant_schedules,
+            get_student_schedules,
+            get_room_transactions_by_date,
+            get_all_room_numbers
         ])
         .run(generate_context!())
         .expect("error while running tauri application");

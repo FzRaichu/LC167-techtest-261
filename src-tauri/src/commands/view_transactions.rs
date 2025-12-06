@@ -1,4 +1,5 @@
 use crate::supabase::client::SupabaseClient;
+use crate::services::refresh_service;
 use serde::{Deserialize, Serialize};
 use chrono::NaiveDate;
 
@@ -131,6 +132,8 @@ impl CompositeSpecification {
 
 #[tauri::command]
 pub async fn get_all_transactions(filter: TransactionFilter) -> Result<Vec<TransactionView>, String> {
+    let _ = refresh_service::refresh_transaction_statuses().await;
+    
     let supabase_client = SupabaseClient::new();
 
     let transactions: Vec<serde_json::Value> = supabase_client
