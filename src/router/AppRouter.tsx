@@ -13,10 +13,15 @@ import CoordinatorViewSchedule from "../pages/Coordinator/ViewSchedule";
 import CoordinatorSubjectManagement from "../pages/Coordinator/SubjectManagement";
 import CoordinatorUserManagement from "../pages/Coordinator/UserManagement";
 import CoordinatorRoomManagement from "../pages/Coordinator/RoomManagement";
+import CoordinatorReportManagement from "../pages/Coordinator/ReportManagement";
+import CoordinatorReportManagementDetails from "../pages/Coordinator/ReportManagementDetails";
 import SubdevHome from "../pages/SubjectDevelopment/Home";
 import SubdevTransactionDetail from "../pages/SubjectDevelopment/TransactionDetail";
 import SubdevViewTransaction from "../pages/SubjectDevelopment/ViewTransaction";
 import SubdevSubjectManagement from "../pages/SubjectDevelopment/SubjectManagement";
+import SubdevReportManagement from "../pages/SubjectDevelopment/ReportManagement";
+import SubdevReportManagementDetails from "../pages/SubjectDevelopment/ReportManagementDetails";
+import Profile from "../pages/Profile";
 import ProtectedRoute from "./ProtectedRoute";
 import RoleGuard from "./RoleGuard";
 
@@ -32,6 +37,17 @@ export default function AppRouter() {
             <ProtectedRoute>
               <RoleGuard allowedRoles={["Student"]}>
                 <StudentHome />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/student/profile"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Student"]}>
+                <Profile />
               </RoleGuard>
             </ProtectedRoute>
           }
@@ -54,6 +70,17 @@ export default function AppRouter() {
             <ProtectedRoute>
               <RoleGuard allowedRoles={["Assistant"]}>
                 <AssistantTransactionDetail />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/assistant/profile"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Assistant"]}>
+                <Profile />
               </RoleGuard>
             </ProtectedRoute>
           }
@@ -159,6 +186,39 @@ export default function AppRouter() {
         />
 
         <Route
+          path="/coordinator/report-management"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Exam Coordinator"]}>
+                <CoordinatorReportManagement />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/coordinator/report-detail/:id"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Exam Coordinator"]}>
+                <CoordinatorReportManagementDetails />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/coordinator/profile"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Exam Coordinator"]}>
+                <Profile />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
           path="/subjectdevelopment/home"
           element={
             <ProtectedRoute>
@@ -197,6 +257,39 @@ export default function AppRouter() {
             <ProtectedRoute>
               <RoleGuard allowedRoles={["Exam Coordinator", "Subject Development"]}>
                 <SubdevSubjectManagement />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/subjectdevelopment/report-management"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Subject Development"]}>
+                <SubdevReportManagement />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/subjectdevelopment/report-detail/:id"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Subject Development"]}>
+                <SubdevReportManagementDetails />
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/subjectdevelopment/profile"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["Subject Development"]}>
+                <Profile />
               </RoleGuard>
             </ProtectedRoute>
           }

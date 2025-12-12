@@ -1,40 +1,15 @@
 use crate::graphql::client::GraphQLClient;
 use crate::supabase::client::SupabaseClient;
 use crate::supabase::types::UserInsert;
+use crate::services::users_services::{hash_password, verify_password};
 use tauri::State;
 use std::sync::Mutex;
-use argon2::{
-    password_hash::{
-        rand_core::OsRng,
-        PasswordHash, PasswordHasher, PasswordVerifier, SaltString
-    },
-    Argon2
-};
 
 #[derive(serde::Serialize, serde::Deserialize)]
 pub struct SeedResponse {
     pub inserted: usize,
     pub skipped: usize,
     pub errors: Vec<String>,
-}
-
-fn hash_password(password: &str) -> Result<String, String> {
-    let salt = SaltString::generate(&mut OsRng);
-    let argon2 = Argon2::default();
-    
-    argon2
-        .hash_password(password.as_bytes(), &salt)
-        .map(|hash| hash.to_string())
-        .map_err(|e| format!("Failed to hash password: {}", e))
-}
-
-pub fn verify_password(password: &str, hash: &str) -> Result<bool, String> {
-    let parsed_hash = PasswordHash::new(hash)
-        .map_err(|e| format!("Failed to parse hash: {}", e))?;
-    
-    let argon2 = Argon2::default();
-    
-    Ok(argon2.verify_password(password.as_bytes(), &parsed_hash).is_ok())
 }
 #[tauri::command]
 pub async fn seed_users_from_graphql(
@@ -120,13 +95,9 @@ pub async fn update_user_password(
     #[derive(serde::Serialize)]
     struct PasswordUpdate {
         hashed_password: String,
-        updated_at: String,
     }
 
-    let update_data = PasswordUpdate {
-        hashed_password,
-        updated_at: chrono::Utc::now().to_rfc3339(),
-    };
+    let update_data = PasswordUpdate { hashed_password };
 
     let supabase = supabase_client.lock().unwrap().clone();
     supabase

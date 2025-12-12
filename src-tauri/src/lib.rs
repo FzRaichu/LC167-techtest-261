@@ -77,6 +77,7 @@ use commands::assistant_transaction::*;
 use commands::view_transactions::*;
 use commands::view_schedule::*;
 use commands::room_management::*;
+use commands::report_management::*;
 
 use std::sync::Mutex;
 use supabase::client::SupabaseClient;
@@ -135,7 +136,9 @@ pub fn run() {
             get_assistant_schedules,
             get_student_schedules,
             get_room_transactions_by_date,
-            get_all_room_numbers
+            get_all_room_numbers,
+            get_transactions_with_reports,
+            get_transaction_reports
         ])
         .run(generate_context!())
         .expect("error while running tauri application");

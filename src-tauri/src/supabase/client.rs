@@ -99,17 +99,17 @@ impl SupabaseClient{
         Ok(())
     }
 
-    pub async fn delete(&self, table:&str, filter: &str) -> Result<(), String>{
-        let request_url = format!("{}/rest/v1/{}?{}", self.url, table, filter);
+    // pub async fn delete(&self, table:&str, filter: &str) -> Result<(), String>{
+    //     let request_url = format!("{}/rest/v1/{}?{}", self.url, table, filter);
 
-        self.client
-            .delete(&request_url)
-            .header("apikey", &self.service_role_key)
-            .header("Authorization", format!("Bearer {}", &self.service_role_key))
-            .send()
-            .await
-            .map_err(|e| format!("Network error: {e}"))?;
+    //     self.client
+    //         .delete(&request_url)
+    //         .header("apikey", &self.service_role_key)
+    //         .header("Authorization", format!("Bearer {}", &self.service_role_key))
+    //         .send()
+    //         .await
+    //         .map_err(|e| format!("Network error: {e}"))?;
 
-        Ok(())
-    }
+    //     Ok(())
+    // }
 }

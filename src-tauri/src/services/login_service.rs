@@ -1,6 +1,6 @@
 use crate::graphql::types;
 use crate::supabase::client::SupabaseClient;
-use crate::commands::users::verify_password;
+use crate::services::users_services::verify_password;
 
 pub async fn login(username: String, password: String) -> Result<types::User, String> {
     let supabase_client = SupabaseClient::new();

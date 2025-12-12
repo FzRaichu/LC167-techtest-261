@@ -2,6 +2,7 @@ import "./Login.css";
 import { invoke } from "@tauri-apps/api/core";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import logo from "../../assets/SR-Logo Transparant.png";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
@@ -43,7 +44,11 @@ export default function LoginPage() {
   return (
     <div className="login-container">
       <div className="login-card">
-        <h1 className="login-title">LC167 - SR Exam</h1>
+        <div className="login-header">
+          <img src={logo} alt="SR Exam Logo" className="login-logo" />
+          <h1 className="login-title">LC167 - SR Exam</h1>
+          <p className="login-subtitle">Sign in to continue</p>
+        </div>
 
         <div className="login-field">
           <label>Username</label>

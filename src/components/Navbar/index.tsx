@@ -4,6 +4,7 @@ import { logout } from "../../utils/logout";
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Link } from "react-router-dom";
+import logo from "../../assets/SR-Logo Transparant.png";
 
 export default function Navbar() {
     const navigate = useNavigate();
@@ -16,7 +17,7 @@ export default function Navbar() {
     }, []);
 
     const studentMenu = [
-        { to: "/student/home", label: "Dashboard" },
+        { to: "/student/home", label: "Home" },
         // { to: "/student/schedule", label: "Exam Schedule" },
         // { to: "/student/history", label: "History" },
     ];
@@ -28,7 +29,7 @@ export default function Navbar() {
     ];
 
     const coordinatorMenu = [
-        { to: "/coordinator/home", label: "Dashboard" },
+        { to: "/coordinator/home", label: "Home" },
         { to: "/coordinator/studentscheduler", label: "Student Scheduler" },
         { to: "/coordinator/assistantscheduler", label: "Assistant Scheduler" },
         { to: "/coordinator/view-transaction", label: "View Transactions" },
@@ -36,13 +37,15 @@ export default function Navbar() {
         { to: "/coordinator/subject-management", label: "Subject Management" },
         { to: "/coordinator/user-management", label: "User Management" },
         { to: "/coordinator/room-management", label: "Room Management" },
+        { to: "/coordinator/report-management", label: "Report Management" },
         // { to: "/coordinator/statistics", label: "Statistics" },
     ];
 
     const subdevMenu = [
-        { to: "/subjectdevelopment/home", label: "Dashboard" },
+        { to: "/subjectdevelopment/home", label: "Home" },
         { to: "/subjectdevelopment/view-transaction", label: "View Transactions" },
         { to: "/subjectdevelopment/subject-management", label: "Subject Management" },
+        { to: "/subjectdevelopment/report-management", label: "Report Management" },
     ];
 
     const getMenuByRole = () => {
@@ -66,6 +69,10 @@ export default function Navbar() {
         navigate("/", { replace: true });
     };
 
+    const handleProfileClick = async () => {
+        navigate(`/${user.role.toLowerCase().replace(" ", "")}/profile`);
+    }
+
     const getDisplayId = () => {
         if (!user) return "";
         return user.initial || user.nim || user.bn_number;
@@ -75,7 +82,10 @@ export default function Navbar() {
         <nav className="navbar">   
 
             <div className="navbar-left">
-                <div className="navbar-logo">LC167 - SR Exam</div>
+                <div className="navbar-logo">
+                    <img src={logo} alt="SR Exam Logo" className="navbar-logo-image" />
+                    <span className="navbar-logo-text">LC167 - SR Exam</span>
+                </div>
                 <div className="navbar-tabs">
                     {getMenuByRole().map((item, index) => (
                         <Link key={index} to={item.to} className="navbar-tab">
@@ -88,7 +98,7 @@ export default function Navbar() {
             <div className="navbar-right">
                 {user && (
                     <div className="navbar-profile">
-                        <div className="profile-icon">
+                        <div className="profile-icon" onClick={handleProfileClick}>
                             {user.name?.charAt(0).toUpperCase()}
                         </div>
                         <div className="profile-info">
