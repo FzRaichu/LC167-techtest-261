@@ -133,7 +133,6 @@ export default function StudentHome() {
         
         document.body.appendChild(link);
         
-        // Use setTimeout to ensure the link is in DOM before clicking
         setTimeout(() => {
           link.click();
           setTimeout(() => {

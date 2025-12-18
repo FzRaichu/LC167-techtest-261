@@ -2,70 +2,17 @@
 pub mod graphql;
 pub mod services;
 pub mod state;
+pub mod cache;
 mod supabase;
 mod commands;
 
-
-use services::users_services;
 use tauri::{generate_context, generate_handler, Builder};
+use std::sync::Mutex;
+use supabase::client::SupabaseClient;
+use state::user_state::UserState;
 
-#[tauri::command]
-async fn get_all_user() -> Result<Vec<graphql::types::User>, String> {
-    users_services::fetch_all_users().await
-}
-
-
-use services::login_service;
-use services::refresh_service;
-use graphql::types::User;
-use state::user_state::{UserState, SessionUser};
-
-#[tauri::command]
-async fn login(
-    username: String, 
-    password: String,
-    app_state: tauri::State<'_, UserState>
-) -> Result<User, String> {
-    let user = login_service::login(username, password).await?;
-    
-    let session_user = SessionUser {
-        bn_number: user.bn_number.clone(),
-        name: user.name.clone(),
-        major: user.major.clone(),
-        initial: user.initial.clone(),
-        nim: user.nim.clone(),
-        role: user.role.clone(),
-    };
-    app_state.set_user(session_user);
-    
-    Ok(user)
-}
-
-
-#[tauri::command]
-fn get_current_user(
-    app_state: tauri::State<'_, UserState>
-) -> Option<SessionUser> {
-    app_state.get_user()
-}
-#[tauri::command]
-fn logout(
-    app_state: tauri::State<'_, UserState>
-) {
-    app_state.clear_user();
-}
-
-#[tauri::command]
-async fn refresh_transaction_statuses() -> Result<(), String> {
-    refresh_service::refresh_transaction_statuses().await
-}
-
-#[tauri::command]
-async fn refresh_single_transaction(transaction_id: i64) -> Result<String, String> {
-    refresh_service::refresh_single_transaction_status(transaction_id).await
-}
-
-
+// Import all commands from their respective modules
+use commands::auth::*;
 use commands::graphql::*;
 use commands::student_scheduler::*;
 use commands::student_home::*;
@@ -78,9 +25,6 @@ use commands::view_transactions::*;
 use commands::view_schedule::*;
 use commands::room_management::*;
 use commands::report_management::*;
-
-use std::sync::Mutex;
-use supabase::client::SupabaseClient;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {

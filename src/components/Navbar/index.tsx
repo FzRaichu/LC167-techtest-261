@@ -18,14 +18,10 @@ export default function Navbar() {
 
     const studentMenu = [
         { to: "/student/home", label: "Home" },
-        // { to: "/student/schedule", label: "Exam Schedule" },
-        // { to: "/student/history", label: "History" },
     ];
 
     const assistantMenu = [
         { to: "/assistant/home", label: "Dashboard" },
-        // { to: "/assistant/proctor", label: "Proctor Tasks" },
-        // { to: "/assistant/reports", label: "Reports" },
     ];
 
     const coordinatorMenu = [
@@ -38,7 +34,6 @@ export default function Navbar() {
         { to: "/coordinator/user-management", label: "User Management" },
         { to: "/coordinator/room-management", label: "Room Management" },
         { to: "/coordinator/report-management", label: "Report Management" },
-        // { to: "/coordinator/statistics", label: "Statistics" },
     ];
 
     const subdevMenu = [
@@ -70,7 +65,25 @@ export default function Navbar() {
     };
 
     const handleProfileClick = async () => {
-        navigate(`/${user.role.toLowerCase().replace(" ", "")}/profile`);
+        // Map role to route prefix
+        let routePrefix = "";
+        switch (user.role) {
+            case "Student":
+                routePrefix = "student";
+                break;
+            case "Assistant":
+                routePrefix = "assistant";
+                break;
+            case "Exam Coordinator":
+                routePrefix = "coordinator";
+                break;
+            case "Subject Development":
+                routePrefix = "subjectdevelopment";
+                break;
+            default:
+                routePrefix = user.role.toLowerCase().replace(/\s+/g, "");
+        }
+        navigate(`/${routePrefix}/profile`);
     }
 
     const getDisplayId = () => {

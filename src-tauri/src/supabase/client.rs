@@ -14,11 +14,8 @@ impl SupabaseClient{
         dotenvy::dotenv().ok();
 
         let url = env::var("SUPABASE_URL").expect("SUPABASE_URL must be set");
-        // println!("Loaded SUPABASE_URL: {}", url);
         let anon_key = env::var("SUPABASE_ANON_KEY").expect("SUPABASE_ANON_KEY must be set");
         let service_role_key = env::var("SUPABASE_SERVICE_ROLE_KEY").expect("SUPABASE_SERVICE_ROLE_KEY must be set");
-        // println!("SERVICE ROLE KEY = {}", service_role_key);
-
         Self{
             client: Client::new(),
             url,
@@ -59,26 +56,6 @@ impl SupabaseClient{
             .send()
             .await
             .map_err(|e| format!("Network error: {e}"))?;
-        // let body_json = serde_json::to_string(&data).unwrap();
-        // println!("=== INSERT DEBUG ===");
-        // println!("URL = {}", request_url);
-        // println!("BODY = {}", body_json);
-
-        // let response = self
-        //     .client
-        //     .post(&request_url)
-        //     .header("apikey", &self.service_role_key)
-        //     .header("Authorization", format!("Bearer {}", &self.service_role_key))
-        //     .header("Content-Type", "application/json")
-        //     .header("Prefer", "return=minimal")
-        //     .body(body_json)
-        //     .send()
-        //     .await
-        //     .map_err(|e| e.to_string())?;
-
-        // println!("STATUS = {}", response.status());
-        // let text = response.text().await.unwrap_or_default();
-        // println!("SUPABASE RESPONSE = {}", text);
 
         Ok(())
     }
@@ -98,18 +75,4 @@ impl SupabaseClient{
 
         Ok(())
     }
-
-    // pub async fn delete(&self, table:&str, filter: &str) -> Result<(), String>{
-    //     let request_url = format!("{}/rest/v1/{}?{}", self.url, table, filter);
-
-    //     self.client
-    //         .delete(&request_url)
-    //         .header("apikey", &self.service_role_key)
-    //         .header("Authorization", format!("Bearer {}", &self.service_role_key))
-    //         .send()
-    //         .await
-    //         .map_err(|e| format!("Network error: {e}"))?;
-
-    //     Ok(())
-    // }
 }

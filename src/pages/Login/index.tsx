@@ -36,7 +36,6 @@ export default function LoginPage() {
       }
 
     } catch (err: any) {
-      console.error(err);
       setError(err.toString());
     }
   };
@@ -73,7 +72,7 @@ export default function LoginPage() {
         {error && <div className="login-error">{error}</div>}
 
         <button className="login-button" onClick={handleLogin}>Login</button>
-        {/* <button className="login-button" onClick={seedUsers}>Seed Users from GraphQL</button> */}
+        {/* { <button className="login-button" onClick={seedUsers}>Seed Users from GraphQL</button> } */}
       </div>
     </div>
   );

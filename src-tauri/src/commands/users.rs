@@ -97,7 +97,9 @@ pub async fn update_user_password(
         hashed_password: String,
     }
 
-    let update_data = PasswordUpdate { hashed_password };
+    let update_data = PasswordUpdate { 
+        hashed_password,
+    };
 
     let supabase = supabase_client.lock().unwrap().clone();
     supabase

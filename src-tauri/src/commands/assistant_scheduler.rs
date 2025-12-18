@@ -333,7 +333,6 @@ pub async fn confirm_assistant_allocations(
             assistant_initial: allocation.assistant_initial.clone(),
             assistant_generation: generation,
             workload_hours: allocation.workload_hours,
-            assigned_by_nim: "COORDINATOR".to_string(),
             status: "assigned".to_string(),
         };
 

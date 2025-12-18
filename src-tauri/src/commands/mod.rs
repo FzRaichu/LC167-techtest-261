@@ -1,3 +1,4 @@
+pub mod auth;
 pub mod graphql;
 pub mod student_scheduler;
 pub mod student_home;

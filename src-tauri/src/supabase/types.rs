@@ -1,7 +1,5 @@
 use serde::{Deserialize, Serialize};
 
-// ========== Transaction System Types ==========
-
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct Transaction {
     pub id: Option<i64>,
@@ -54,7 +52,6 @@ pub struct StudentTransaction {
     pub nim: String,
     pub seat_number: String,
     pub status: String,
-    pub assigned_at: Option<String>,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -75,8 +72,6 @@ pub struct ProctorAssignment {
     pub assistant_initial: String,
     pub assistant_generation: String,
     pub workload_hours: i32,
-    pub assigned_by_nim: String,
-    pub assigned_at: Option<String>,
     pub status: String,
 }
 
@@ -87,7 +82,6 @@ pub struct ProctorAssignmentInsert {
     pub assistant_initial: String,
     pub assistant_generation: String,
     pub workload_hours: i32,
-    pub assigned_by_nim: String,
     pub status: String,
 }
 
@@ -98,8 +92,6 @@ pub struct AssistantInfo {
     pub initial: String,
     pub generation: String,
 }
-
-// ========== Allocation Result Types ==========
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct StudentAllocationResult {
@@ -150,8 +142,6 @@ pub struct AssistantAllocationResponse {
     pub successful: Vec<AssistantAllocationResult>,
     pub failed: Vec<AssistantFailedAllocation>,
 }
-
-// ========== Users Table Types ==========
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct User {

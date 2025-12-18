@@ -61,12 +61,12 @@ pub async fn create_student_transaction(
     let mut successful = Vec::new();
     let mut failed = Vec::new();
     let mut seat_counter = 1;
-
+    
     for nim in &all_students {
+        let user = graphql_client.get_user_by_nim(nim).await?;
+        let name = user.map(|u| u.name).unwrap_or_else(|| nim.clone());
+
         if successful.len() >= room_capacity as usize {
-            let user = graphql_client.get_user_by_nim(nim).await?;
-            let name = user.map(|u| u.name).unwrap_or_else(|| nim.clone());
-            
             failed.push(StudentFailedAllocation {
                 nim: nim.clone(),
                 name,
@@ -83,9 +83,6 @@ pub async fn create_student_transaction(
         .await?;
 
         if already_assigned {
-            let user = graphql_client.get_user_by_nim(nim).await?;
-            let name = user.map(|u| u.name).unwrap_or_else(|| nim.clone());
-            
             failed.push(StudentFailedAllocation {
                 nim: nim.clone(),
                 name,
@@ -104,19 +101,13 @@ pub async fn create_student_transaction(
         .await?;
 
         if has_clash {
-            let user = graphql_client.get_user_by_nim(nim).await?;
-            let name = user.map(|u| u.name).unwrap_or_else(|| nim.clone());
-            
-            failed.push(StudentFailedAllocation {
+          failed.push(StudentFailedAllocation {
                 nim: nim.clone(),
                 name,
                 reason: "Schedule clash with another exam".to_string(),
             });
             continue;
         }
-
-        let user = graphql_client.get_user_by_nim(nim).await?;
-        let name = user.map(|u| u.name).unwrap_or_else(|| nim.clone());
         
         let seat = format!("A{}", seat_counter);
         seat_counter += 1;

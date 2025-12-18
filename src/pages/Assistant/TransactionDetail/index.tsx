@@ -41,7 +41,6 @@ export default function AssistantTransactionDetail() {
   const [success, setSuccess] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"seats" | "details">("seats");
 
-  // Modal states
   const [showSeatChangeModal, setShowSeatChangeModal] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<StudentDetail | null>(null);
   const [newSeat, setNewSeat] = useState("");

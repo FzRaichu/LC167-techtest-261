@@ -49,7 +49,6 @@ CREATE TABLE IF NOT EXISTS student_transactions (
     nim VARCHAR(50) NOT NULL,
     seat_number VARCHAR(10) NOT NULL,
     status VARCHAR(50) DEFAULT 'assigned',
-    assigned_at TIMESTAMP DEFAULT NOW(),
     answer_file_path TEXT,
     finalized_at TIMESTAMP,
     name TEXT,
@@ -64,9 +63,7 @@ CREATE TABLE IF NOT EXISTS proctor_assignments (
     assistant_nim VARCHAR(50),
     assistant_generation VARCHAR(4),
     workload_hours INT NOT NULL,
-    assigned_by_nim VARCHAR(50),
-    status VARCHAR(50) DEFAULT 'assigned',
-    assigned_at TIMESTAMP DEFAULT NOW()
+    status VARCHAR(50) DEFAULT 'assigned'
 );
 
 CREATE TABLE IF NOT EXISTS student_schedules (
@@ -76,8 +73,7 @@ CREATE TABLE IF NOT EXISTS student_schedules (
     exam_date DATE NOT NULL,
     start_time TIME NOT NULL,
     end_time TIME NOT NULL,
-    subject_code VARCHAR(50) NOT NULL,
-    created_at TIMESTAMP DEFAULT NOW()
+    subject_code VARCHAR(50) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS assistant_schedules (
@@ -88,8 +84,7 @@ CREATE TABLE IF NOT EXISTS assistant_schedules (
     start_time TIME NOT NULL,
     end_time TIME NOT NULL,
     subject_code VARCHAR(50) NOT NULL,
-    schedule_type VARCHAR(50) DEFAULT 'proctoring',
-    created_at TIMESTAMP DEFAULT NOW()
+    schedule_type VARCHAR(50) DEFAULT 'proctoring'
 );
 
 ALTER TABLE transactions
