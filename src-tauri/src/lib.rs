@@ -11,7 +11,6 @@ use std::sync::Mutex;
 use supabase::client::SupabaseClient;
 use state::user_state::UserState;
 
-// Import all commands from their respective modules
 use commands::auth::*;
 use commands::graphql::*;
 use commands::student_scheduler::*;

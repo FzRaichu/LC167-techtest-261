@@ -109,7 +109,7 @@ pub async fn check_ongoing_exam(nim: String) -> Result<Option<OngoingExam>, Stri
             if tx.exam_date == current_date 
                 && tx.start_time <= current_time 
                 && actual_end_time >= current_time 
-                && tx.status == "scheduled" {
+                && (tx.status == "scheduled" || tx.status == "ongoing") {
                 
                 return Ok(Some(OngoingExam {
                     transaction_detail: StudentTransactionDetail {

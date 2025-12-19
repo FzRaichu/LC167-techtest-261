@@ -65,7 +65,6 @@ export default function Navbar() {
     };
 
     const handleProfileClick = async () => {
-        // Map role to route prefix
         let routePrefix = "";
         switch (user.role) {
             case "Student":

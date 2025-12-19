@@ -27,7 +27,7 @@ export default function SubjectDevelopmentSubjectManagement() {
     try {
       setLoading(true);
       setError(null);
-      const result = await invoke<Subject[]>("gql_getge_all_subject");
+      const result = await invoke<Subject[]>("gql_get_all_subject");
       setAllSubjects(result);
       setFilteredSubjects(result);
     } catch (err: any) {
